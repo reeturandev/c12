@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python File Handling - Class 12 Revision</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Custom Cursor Elements -->
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+
+    <div class="presentation-container">
+        <!-- Navigation Buttons -->
+        <button id="prev-btn" class="nav-btn" onclick="changeSlide(-1)">&#10094; Prev</button>
+        <button id="next-btn" class="nav-btn" onclick="changeSlide(1)">Next &#10095;</button>
+
+        <!-- Slide 1: Title -->
+        <div class="slide active" id="slide-1">
+            <div class="content">
+                <h1>Python File Handling</h1>
+                <h2>Class 12 CS Revision</h2>
+                <p>Mastering Text, Binary, and CSV Files</p>
+                <div class="start-btn-container">
+                    <button onclick="changeSlide(1)" class="action-btn">Start Revision</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Introduction -->
+        <div class="slide" id="slide-2">
+            <div class="content">
+                <h2>Introduction to Files</h2>
+                <ul>
+                    <li><strong>File:</strong> A named location on a disk to store related information permanently.</li>
+                    <li><strong>Stream:</strong> A sequence of bytes used for communication between a program and a
+                        file.</li>
+                    <li><strong>Types of Files:</strong>
+                        <ul>
+                            <li><strong>Text Files (.txt, .py, .csv):</strong> Store data in ASCII/Unicode characters.
+                                End of line is marked by EOL (End of Line) character ('\n').</li>
+                            <li><strong>Binary Files (.dat, .jpg, .mp3):</strong> Store data in same format as in
+                                memory. No EOL translation occurs. faster and more efficient.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 3: Opening Files -->
+        <div class="slide" id="slide-3">
+            <div class="content">
+                <h2>Opening Files</h2>
+                <p>Syntax: <code>file_object = open("filename", "mode")</code></p>
+                <div class="code-block">
+                    f = open("data.txt", "r") # Opens in read mode
+                </div>
+                <h3>File Modes</h3>
+                <table class="styled-table">
+                    <tr>
+                        <th>Mode</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>'r'</td>
+                        <td>Read only (Default). Error if not exists.</td>
+                    </tr>
+                    <tr>
+                        <td>'w'</td>
+                        <td>Write only. Creates new or overwrites existing.</td>
+                    </tr>
+                    <tr>
+                        <td>'a'</td>
+                        <td>Append. Creates new or adds to end.</td>
+                    </tr>
+                    <tr>
+                        <td>'r+'</td>
+                        <td>Read & Write.</td>
+                    </tr>
+                    <tr>
+                        <td>'w+'</td>
+                        <td>Write & Read. Overwrites/Creates.</td>
+                    </tr>
+                    <tr>
+                        <td>'a+'</td>
+                        <td>Append & Read.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 4: The 'with' Statement -->
+        <div class="slide" id="slide-4">
+            <div class="content">
+                <h2>The <code>with</code> Statement</h2>
+                <p>Best practice for opening files. Automatically closes the file even if an exception occurs.</p>
+                <div class="code-block">
+                    with open("data.txt", "r") as f:
+                    content = f.read()
+                    print(content)
+                    # File is automatically closed here
+                </div>
+                <p>No need to explicitly call <code>f.close()</code>.</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Reading Text Files -->
+        <div class="slide" id="slide-5">
+            <div class="content">
+                <h2>Reading Text Files</h2>
+                <ul>
+                    <li><code>read([n])</code>: Reads at most <em>n</em> bytes. If no <em>n</em>, reads entire file.
+                        Returns a string.</li>
+                    <li><code>readline([n])</code>: Reads a line of text. Returns a string.</li>
+                    <li><code>readlines()</code>: Reads all lines and returns them as a <strong>list of
+                            strings</strong>.</li>
+                </ul>
+                <div class="code-block">
+                    f = open("story.txt", "r")
+                    print(f.read(10)) # First 10 chars
+                    print(f.readline()) # Next line
+                    print(f.readlines()) # Rest as list
+                    f.close()
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Writing Text Files -->
+        <div class="slide" id="slide-6">
+            <div class="content">
+                <h2>Writing Text Files</h2>
+                <ul>
+                    <li><code>write(string)</code>: Writes a string to the file. Returns number of characters written.
+                    </li>
+                    <li><code>writelines(list)</code>: Writes a list of strings to the file. Does not add newlines
+                        automatically.</li>
+                </ul>
+                <div class="code-block">
+                    with open("output.txt", "w") as f:
+                    f.write("Hello World\n")
+                    lines = ["Line 1\n", "Line 2\n"]
+                    f.writelines(lines)
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Binary Files (Pickle) -->
+        <div class="slide" id="slide-7">
+            <div class="content">
+                <h2>Binary Files (Pickle Module)</h2>
+                <p>Used for <strong>Serialization</strong> (pickling) and <strong>Deserialization</strong> (unpickling).
+                </p>
+                <div class="columns">
+                    <div class="col">
+                        <h3>Writing (dump)</h3>
+                        <div class="code-block">
+                            import pickle
+                            data = [1, 2, 3]
+                            with open("list.dat", "wb") as f:
+                            pickle.dump(data, f)
+                        </div>
+                    </div>
+                    <div class="col">
+                        <h3>Reading (load)</h3>
+                        <div class="code-block">
+                            import pickle
+                            with open("list.dat", "rb") as f:
+                            d = pickle.load(f)
+                            print(d)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: CSV Files -->
+        <div class="slide" id="slide-8">
+            <div class="content">
+                <h2>CSV Files</h2>
+                <p>Comma Separated Values. Handled using <code>csv</code> module.</p>
+                <p><strong>Reading:</strong></p>
+                <div class="code-block">
+                    import csv
+                    with open("data.csv", "r", newline='') as f:
+                    reader = csv.reader(f)
+                    for row in reader:
+                    print(row) # row is a list
+                </div>
+                <p><strong>Writing:</strong></p>
+                <div class="code-block">
+                    import csv
+                    with open("data.csv", "w", newline='') as f:
+                    writer = csv.writer(f)
+                    writer.writerow(["Name", "Age"])
+                    writer.writerows([["Alice", 17], ["Bob", 18]])
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: File Pointers -->
+        <div class="slide" id="slide-9">
+            <div class="content">
+                <h2>File Pointers</h2>
+                <ul>
+                    <li><code>tell()</code>: Returns current cursor position (integer).</li>
+                    <li><code>seek(offset, from_what)</code>: Moves cursor to a specific position.</li>
+                </ul>
+                <p><strong>seek() Syntax:</strong></p>
+                <ul class="sub-list">
+                    <li><em>offset</em>: Number of bytes to move.</li>
+                    <li><em>from_what</em>:
+                        <ul>
+                            <li>0: Beginning of file (Default)</li>
+                            <li>1: Current position (Binary mode only)</li>
+                            <li>2: End of file (Binary mode only)</li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="code-block">
+                    f.seek(0) # Go to start
+                    f.seek(10, 0) # Go to 10th byte
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Summary/Closing -->
+        <div class="slide" id="slide-10">
+            <div class="content">
+                <h1>Thank You!</h1>
+                <h2>All the Best for Your Exams!</h2>
+                <p>Practicing code is key to mastering file handling.</p>
+                <button onclick="changeSlide(-9)" class="action-btn">Restart Revision</button>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="slide-number" id="slide-number">1 / 10</div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

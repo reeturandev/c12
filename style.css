@@ -1,0 +1,438 @@
+:root {
+    /* Base Colors */
+    --primary-dark: #0f0c29;
+    --secondary-dark: #302b63;
+    --accent-dark: #24243e;
+    --text-dark: #ffffff;
+
+    --primary-light: #f0f2f5;
+    --secondary-light: #ffffff;
+    --accent-light: #e1e4e8;
+    --text-light: #1a1a1a;
+
+    --highlight-color: #00d4ff;
+    --highlight-text-light: #0077b6;
+    /* Darker blue for light theme */
+
+    --code-bg: #1e1e1e;
+    --code-text: #d4d4d4;
+    --btn-color: #00d4ff;
+    --btn-hover: #00a3cc;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: #000;
+    /* Fallback */
+    height: 100vh;
+    overflow: hidden;
+    cursor: none;
+    /* Hide default cursor */
+}
+
+/* Custom Cursor */
+.cursor-dot,
+.cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--highlight-color);
+}
+
+.cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--highlight-color);
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+    box-shadow: 0 0 10px var(--highlight-color);
+}
+
+/* 3D Tilt Effect on Cursor movement (handled via JS essentially, visual here) */
+
+.presentation-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Slide Styling - Common */
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transform: scale(0.8) rotateY(10deg);
+    transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    /* Bouncy 3D transition */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 100px;
+    box-sizing: border-box;
+    pointer-events: none;
+    perspective: 1000px;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: scale(1) rotateY(0deg);
+    pointer-events: all;
+    z-index: 2;
+}
+
+.slide.prev {
+    opacity: 0;
+    transform: scale(0.8) rotateY(-10deg);
+}
+
+/* Alternating Themes */
+/* ODD Slides = DARK */
+.slide:nth-child(odd) {
+    background: linear-gradient(135deg, var(--primary-dark), var(--secondary-dark));
+    color: var(--text-dark);
+}
+
+.slide:nth-child(odd) h2 {
+    color: var(--highlight-color);
+    border-color: var(--highlight-color);
+}
+
+.slide:nth-child(odd) .styled-table th {
+    background-color: var(--highlight-color);
+    color: #000;
+}
+
+/* EVEN Slides = LIGHT */
+.slide:nth-child(even) {
+    background: linear-gradient(135deg, var(--primary-light), var(--secondary-light));
+    color: var(--text-light);
+}
+
+.slide:nth-child(even) h2 {
+    color: var(--highlight-text-light);
+    border-color: var(--highlight-text-light);
+}
+
+.slide:nth-child(even) .code-block {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.slide:nth-child(even) .styled-table th {
+    background-color: var(--highlight-text-light);
+    color: #fff;
+}
+
+.slide:nth-child(even) .styled-table td {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.slide:nth-child(even) .nav-btn {
+    color: var(--text-light);
+}
+
+.slide:nth-child(even) .nav-btn:hover {
+    color: var(--highlight-text-light);
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* Content Width Limiter */
+.content {
+    max-width: 1000px;
+    width: 100%;
+}
+
+/* Typography & Animations */
+h1 {
+    font-size: 4rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, #00d4ff, #00ffaa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: floatTitle 3s ease-in-out infinite, fadeInDown 1s ease-out both;
+    text-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 3px solid;
+    padding-bottom: 10px;
+    display: inline-block;
+    animation: slideInLeft 0.8s ease-out 0.2s both, pulseTitle 5s ease-in-out infinite;
+}
+
+p,
+li {
+    font-size: 1.3rem;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+ul li::before {
+    content: "➤";
+    position: absolute;
+    left: 0;
+    color: inherit;
+    /* Takes parent color */
+}
+
+/* Code Blocks */
+.code-block {
+    background-color: var(--code-bg);
+    color: var(--code-text);
+    padding: 20px;
+    border-radius: 12px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 1.1rem;
+    border-left: 5px solid var(--highlight-color);
+    margin: 25px 0;
+    width: 100%;
+    white-space: pre-wrap;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.code-block:hover {
+    transform: translateY(-5px) scale(1.01);
+}
+
+/* Tables */
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.styled-table th,
+.styled-table td {
+    padding: 15px;
+}
+
+/* Navigation Buttons */
+.nav-btn {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--text-dark);
+    /* Default */
+    font-size: 3rem;
+    cursor: pointer;
+    padding: 20px;
+    z-index: 100;
+    transition: all 0.3s ease;
+    border-radius: 50%;
+    opacity: 0.5;
+}
+
+.nav-btn:hover {
+    opacity: 1;
+    text-shadow: 0 0 15px currentColor;
+    scale: 1.2;
+}
+
+#prev-btn {
+    left: 30px;
+}
+
+#next-btn {
+    right: 30px;
+}
+
+/* Action Buttons */
+.action-btn {
+    padding: 15px 40px;
+    font-size: 1.3rem;
+    background: var(--btn-color);
+    border: none;
+    border-radius: 50px;
+    color: #000;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 30px;
+    animation: bounceIn 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.8s both;
+    position: relative;
+    overflow: hidden;
+}
+
+.action-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: 0.5s;
+}
+
+.action-btn:hover::before {
+    left: 100%;
+}
+
+.action-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 212, 255, 0.6);
+}
+
+/* Progress Bar */
+.progress-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 100;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--highlight-color), #00ffaa);
+    width: 0%;
+    transition: width 0.4s ease;
+    box-shadow: 0 0 10px var(--highlight-color);
+}
+
+.slide-number {
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    font-size: 1rem;
+    opacity: 0.7;
+    font-weight: bold;
+    color: inherit;
+    z-index: 100;
+}
+
+/* Animations Keyframes */
+@keyframes floatTitle {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulseTitle {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) rotateX(-10deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+
+    70% {
+        transform: scale(0.9);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .slide {
+        padding: 0 30px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    .cursor-dot,
+    .cursor-outline {
+        display: none;
+    }
+
+    /* Hide custom cursor on mobile */
+    body {
+        cursor: auto;
+    }
+}
